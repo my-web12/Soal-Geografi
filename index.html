@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Geografi — Kelas X (40 Soal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf9;
+      --surface-alt: #ece7dc;
+      --ink: #182026;
+      --muted: #596570;
+      --line: #d8d1c3;
+      --accent: #0f6e5c;
+      --accent-soft: #e3f3ef;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(24, 32, 38, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(15, 110, 92, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(180, 83, 9, 0.07), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f6e5c, #b45309);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 7px 13px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .hud-pill span { color: var(--muted); font-size: 0.75rem; }
+    .hud-pill strong { font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; }
+
+    .score-100 {
+      background: var(--accent-soft);
+      border-color: #99d5c8;
+    }
+
+    .score-100 strong { color: var(--accent); font-size: 1.08rem; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .progress-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f6e5c, #b45309);
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover { border-color: var(--accent); }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 295px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .nav-card { position: static !important; }
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #0f6e5c;
+      background: #e3f3ef;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-prompt {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .options-list { display: grid; gap: 10px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: #f7fbf9; }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.84rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #0f3d20; }
+    .option-btn.correct .opt-key { background: var(--ok); color: #fff; }
+    .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: #5c1010; }
+    .option-btn.wrong .opt-key { background: var(--err); color: #fff; }
+    .option-btn.dimmed { opacity: 0.65; }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.is-correct { background: var(--ok-bg); border-color: var(--ok-border); color: #144324; }
+    .feedback-box.is-wrong { background: var(--err-bg); border-color: var(--err-border); color: #581212; }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-desc { margin: 0; font-size: 0.92rem; line-height: 1.65; }
+
+    .q-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #0b5748; }
+    .btn-danger-outline { color: var(--err); border-color: #fecaca; background: #fff8f8; }
+
+    .nav-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-card h2 { margin: 0 0 10px; font-size: 0.9rem; font-weight: 700; }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .q-dot {
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .q-dot.current { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .q-dot.ans-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .q-dot.ans-err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+    .legend { display: grid; gap: 6px; font-size: 0.76rem; color: var(--muted); margin-bottom: 14px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+
+    .summary-card {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-card.show { display: block; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .stat-box { background: var(--surface-alt); border-radius: var(--radius-md); padding: 14px; }
+    .stat-box small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .stat-box strong { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; }
+
+    .topic-breakdown { display: grid; gap: 8px; }
+
+    .topic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #faf8f3;
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      gap: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">GEO</div>
+        <div>
+          <h1>Latihan Soal Geografi — Kelas X</h1>
+          <p>40 Soal (Konsep, Pendekatan, Prinsip, Peta, Penginderaan Jauh, & SIG) • Skala Nilai 0–100</p>
+        </div>
+      </div>
+
+      <div class="score-hud">
+        <div class="hud-pill">
+          <span>Benar</span>
+          <strong id="hudCorrect">0/40</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Salah</span>
+          <strong id="hudWrong" style="color: var(--err);">0</strong>
+        </div>
+        <div class="hud-pill score-100">
+          <span>Skor</span>
+          <strong id="hudScore">0 / 100</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="progress-strip">
+      <div class="progress-meta">
+        <span id="progressText">Dijawab: 0 dari 40 soal (0%)</span>
+        <span id="gradeLabel">Perbandingan Nilai: 0 / 100</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </section>
+
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter Materi Geografi"></div>
+
+    <div class="main-grid">
+      <section class="question-card" id="questionCard">
+        <div class="q-header">
+          <div class="q-badges">
+            <span class="q-num" id="qNum">Soal 1 / 40</span>
+            <span class="q-type" id="qType">Pilihan Ganda</span>
+          </div>
+          <span class="q-topic" id="qTopic">Materi</span>
+        </div>
+        <p class="q-prompt" id="qPrompt">Memuat soal...</p>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box" id="feedbackBox" aria-live="polite">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <p class="feedback-desc" id="feedbackDesc"></p>
+        </div>
+
+        <div class="q-footer">
+          <button class="btn" id="prevBtn" type="button">← Sebelumnya</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="summaryToggleBtn" type="button">Rekap Nilai (0/100)</button>
+            <button class="btn btn-primary" id="nextBtn" type="button">Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="nav-card">
+        <h2>Navigasi 40 Soal</h2>
+        <div class="q-grid" id="qGrid"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:var(--ok-bg);border-color:var(--ok);"></span> Jawaban Benar</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--err-bg);border-color:var(--err);"></span> Jawaban Salah</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--surface);"></span> Belum Dijawab</div>
+        </div>
+        <button class="btn btn-danger-outline" id="resetBtn" type="button" style="width:100%;">Ulangi dari Awal</button>
+      </aside>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <h2 style="margin:0 0 6px;">Rekapitulasi &amp; Perbandingan Skor (0 / 100)</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.9rem;">
+        Rumus nilai: <code>(Jumlah Benar ÷ 40) × 100</code>. Nilai diperbarui seketika setiap kali kamu menjawab soal.
+      </p>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <small>Skor Akhir (Skala 100)</small>
+          <strong id="sumScore100" style="color:var(--accent);">0.0 / 100</strong>
+        </div>
+        <div class="stat-box">
+          <small>Ketepatan Jawaban</small>
+          <strong id="sumRatio">0 / 40</strong>
+        </div>
+        <div class="stat-box">
+          <small>Predikat Capaian</small>
+          <strong id="sumPredicate">Belum Mulai</strong>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px; font-size:0.95rem;">Capaian per Topik Materi Geografi</h3>
+      <div class="topic-breakdown" id="topicBreakdown"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = [
+      { id: "all", label: "Semua Materi (40)" },
+      { id: "dasar", label: "1. Pengertian, Konsep, Pendekatan & Prinsip (1–12)" },
+      { id: "aspek_peta", label: "2. Aspek Studi & Peta (13–24)" },
+      { id: "inderaja_sig", label: "3. Penginderaan Jauh, Citra & SIG (25–40)" }
+    ];
+
+    const QUESTIONS = [
+      // BAGIAN 1: Pengertian, Konsep, Pendekatan & Prinsip (No. 1 - 12)
+      {
+        id: 1,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "1. Pengertian Geografi (Pakar)",
+        prompt: "Tokoh yang pertama kali memperkenalkan istilah 'Geographica' dan dikenal sebagai bapak geografi kuno adalah...",
+        options: [
+          "Eratosthenes",
+          "Claudius Prapto",
+          "Immanuel Kant",
+          "Bintarto"
+        ],
+        answer: 0,
+        explanation: "Eratosthenes adalah tokoh yang pertama kali menggunakan istilah 'Geographica' dan dikenal luas sebagai bapak geografi."
+      },
+      {
+        id: 2,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "1. Pengertian Geografi (Pakar)",
+        prompt: "Menurut Bintarto, geografi adalah ilmu yang mempelajari tentang...",
+        options: [
+          "Hubungan timbal balik antara manusia dengan lingkungan",
+          "Persamaan dan perbedaan fenomena geosfer dengan sudut pandang kelingkungan dan kewilayahan dalam konteks keruangan",
+          "Permukaan bumi serta segala benda yang ada di atasnya",
+          "Catatan atau lukisan tentang bentuk muka bumi"
+        ],
+        answer: 1,
+        explanation: "Prof. Bintarto mendefinisikan geografi sebagai ilmu yang mempelajari hubungan timbal balik gejala geosfer dengan sudut pandang keruangan, kelingkungan, dan kewilayahan."
+      },
+      {
+        id: 3,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "2. 10 Konsep Dasar Geografi",
+        prompt: "Pernyataan 'Pembangunan jalan tol trans-Sumatera mempercepat waktu tempuh perjalanan antar kota' berkaitan erat dengan konsep dasar geografi yaitu...",
+        options: [
+          "Konsep Jarak",
+          "Konsep Keterjangkauan",
+          "Konsep Morfologi",
+          "Konsep Pola"
+        ],
+        answer: 1,
+        explanation: "Konsep keterjangkauan berkaitan dengan kemudahan akses atau jarak tempuh untuk mencapai suatu tempat (bisa tidaknya dijangkau sarana transportasi)."
+      },
+      {
+        id: 4,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "2. 10 Konsep Dasar Geografi",
+        prompt: "Permukiman penduduk di sepanjang aliran sungai cenderung membentuk garis mengikuti alur sungai tersebut. Konsep geografi yang sesuai adalah...",
+        options: [
+          "Konsep Aglomerasi",
+          "Konsep Pola",
+          "Konsep Nilai Kegunaan",
+          "Konsep Keterkaitan Keruangan"
+        ],
+        answer: 1,
+        explanation: "Konsep pola menjelaskan bentuk penyebaran atau susunan fenomena di permukaan bumi, seperti permukiman yang berpola linier mengikuti sungai."
+      },
+      {
+        id: 5,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "2. 10 Konsep Dasar Geografi",
+        prompt: "Wilayah dataran rendah cocok digunakan sebagai pusat perdagangan dan pertanian, sedangkan daerah pegunungan tinggi cocok untuk perkebunan teh. Hal ini menunjukkan konsep...",
+        options: [
+          "Konsep Morfologi",
+          "Konsep Diferensiasi Area",
+          "Konsep Lokasi",
+          "Konsep Keterkaitan Keruangan"
+        ],
+        answer: 1,
+        explanation: "Konsep diferensiasi area melihat karakteristik khas atau perbedaan corak antarwilayah di permukaan bumi."
+      },
+      {
+        id: 6,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "3. Pendekatan Geografi",
+        prompt: "Pendekatan geografi yang meneliti interaksi antara manusia dengan lingkungan alam sekitarnya (misalnya dampak penebangan hutan terhadap banjir) adalah...",
+        options: [
+          "Pendekatan Keruangan (Spatial Approach)",
+          "Pendekatan Kelingkungan (Ecological Approach)",
+          "Pendekatan Kompleks Wilayah (Regional Complex Approach)",
+          "Pendekatan Historis"
+        ],
+        answer: 1,
+        explanation: "Pendekatan kelingkungan (ekologi) berfokus pada hubungan timbal balik antara makhluk hidup (terutama manusia) dengan lingkungan alamnya."
+      },
+      {
+        id: 7,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "3. Pendekatan Geografi",
+        prompt: "Untuk menganalisis masalah kemacetan lalu lintas perkotaan yang melibatkan aspek tata kota, kepadatan penduduk, serta wilayah pinggiran yang saling bergantung, pendekatan geografi yang paling tepat digunakan adalah...",
+        options: [
+          "Pendekatan Keruangan",
+          "Pendekatan Kelingkungan",
+          "Pendekatan Kompleks Wilayah",
+          "Pendekatan Morfologi"
+        ],
+        answer: 2,
+        explanation: "Pendekatan kompleks wilayah menggabungkan analisis keruangan dan kelingkungan untuk memahami masalah yang kompleks di berbagai wilayah."
+      },
+      {
+        id: 8,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "4. Prinsip Geografi",
+        prompt: "Prinsip geografi yang digunakan untuk menjelaskan gejala atau fenomena geosfer secara mendalam dengan memaparkan sebab-akibat serta latar belakangnya adalah...",
+        options: [
+          "Prinsip Distribusi (Penyebaran)",
+          "Prinsip Interelasi",
+          "Prinsip Deskripsi",
+          "Prinsip Korologi"
+        ],
+        answer: 2,
+        explanation: "Prinsip deskripsi menggunakan penjelasan tambahan berupa peta, grafik, tabel, atau narasi untuk mendeskripsikan fenomena secara komprehensif."
+      },
+      {
+        id: 9,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "4. Prinsip Geografi",
+        prompt: "Bencana kabut asap akibat kebakaran hutan di suatu wilayah menyebabkan gangguan pernapasan bagi warga di wilayah tetangga yang terbawa angin. Prinsip geografi yang paling tepat untuk menganalisis kejadian ini adalah...",
+        options: [
+          "Prinsip Distribusi",
+          "Prinsip Interelasi",
+          "Prinsip Deskripsi",
+          "Prinsip Korologi"
+        ],
+        answer: 1,
+        explanation: "Prinsip interelasi mengkaji hubungan timbal balik atau keterkaitan antara gejala yang satu dengan gejala lainnya dalam suatu ruang."
+      },
+      {
+        id: 10,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "4. Prinsip Geografi",
+        prompt: "Penyebaran barang tambang batu bara di Indonesia tidak merata, hanya ditemukan di beberapa pulau besar seperti Sumatra dan Kalimantan. Prinsip geografi yang mendasari fenomena tersebut adalah...",
+        options: [
+          "Prinsip Distribusi",
+          "Prinsip Interelasi",
+          "Prinsip Deskripsi",
+          "Prinsip Morfologi"
+        ],
+        answer: 0,
+        explanation: "Prinsip distribusi berkaitan dengan penyebaran gejala atau fenomena geosfer di permukaan bumi yang tidak merata."
+      },
+      {
+        id: 11,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "4. Prinsip Geografi",
+        prompt: "Prinsip geografi yang memadukan ketiga prinsip lainnya (distribusi, interelasi, dan deskripsi) untuk meninjau suatu gejala secara komprehensif pada suatu wilayah tertentu disebut...",
+        options: [
+          "Prinsip Korologi",
+          "Prinsip Ekologi",
+          "Prinsip Keruangan",
+          "Prinsip Kelingkungan"
+        ],
+        answer: 0,
+        explanation: "Prinsip korologi (keruangan) adalah prinsip komprehensif yang meninjau gejala geografi dari segi penyebaran, interelasi, dan interaksinya dalam suatu ruang."
+      },
+      {
+        id: 12,
+        type: "Pilihan Ganda",
+        topic: "dasar",
+        topicLabel: "2. 10 Konsep Dasar Geografi",
+        prompt: "Kawasan industri di suatu kota biasanya dikelompokkan pada satu zona khusus agar tidak mencemari permukiman warga. Konsep geografi yang mendasari pengelompokan ini adalah...",
+        options: [
+          "Konsep Lokasi",
+          "Konsep Aglomerasi",
+          "Konsep Jarak",
+          "Konsep Keterjangkauan"
+        ],
+        answer: 1,
+        explanation: "Konsep aglomerasi berkaitan dengan pemusatan atau pengelompokan suatu fenomena atau aktivitas manusia di suatu wilayah."
+      },
+
+      // BAGIAN 2: Aspek Studi Geografi & Peta (No. 13 - 24)
+      {
+        id: 13,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "5. 2 Aspek Studi Geografi",
+        prompt: "Studi geografi dibagi menjadi dua aspek utama, yaitu...",
+        options: [
+          "Aspek Fisik dan Aspek Nonfisik (Sosial)",
+          "Aspek Ekonomi dan Aspek Politik",
+          "Aspek Daratan dan Aspek Perairan",
+          "Aspek Lokal dan Aspek Global"
+        ],
+        answer: 0,
+        explanation: "Dua aspek studi geografi adalah aspek fisik (alam) dan aspek sosial/nonfisik (manusia dan aktivitasnya)."
+      },
+      {
+        id: 14,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "5. 2 Aspek Studi Geografi",
+        prompt: "Manakah di bawah ini yang termasuk ke dalam contoh kajian Aspek Fisik dalam geografi?",
+        options: [
+          "Persebaran suku bangsa di kepulauan Nusantara",
+          "Aktivitas perdagangan pasar tradisional di perkotaan",
+          "Terjadinya erosi tanah akibat curah hujan yang tinggi",
+          "Sistem pemerintahan desa di daerah pegunungan"
+        ],
+        answer: 2,
+        explanation: "Erosi tanah dan curah hujan berkaitan dengan unsur alam/fisik bumi, sedangkan opsi lainnya masuk ke aspek sosial."
+      },
+      {
+        id: 15,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Pengertian & Komponen)",
+        prompt: "Peta adalah gambaran sebagian atau seluruh permukaan bumi pada bidang datar dengan menggunakan skala tertentu dan sistem proyeksi. Bagian peta yang berfungsi untuk membaca makna simbol-simbol warna atau gambar pada peta adalah...",
+        options: [
+          "Judul Peta",
+          "Skala Peta",
+          "Legenda (Keterangan)",
+          "Garis Astronomis"
+        ],
+        answer: 2,
+        explanation: "Legenda memuat keterangan seluruh simbol yang digunakan pada peta agar pembaca dapat memahami isinya."
+      },
+      {
+        id: 16,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Rumus Skala JP/JS)",
+        prompt: "Sebuah peta memiliki skala 1 : 200.000. Jika jarak antara kota A dan kota B pada peta tersebut adalah 4 cm, berapa jarak sebenarnya di lapangan?",
+        options: [
+          "4 km",
+          "8 km",
+          "20 km",
+          "80 km"
+        ],
+        answer: 1,
+        explanation: "Jarak Sebenarnya (JS) = Jarak Peta (JP) × Penyebut Skala = 4 cm × 200.000 = 800.000 cm = 8 km."
+      },
+      {
+        id: 17,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Rumus Skala JP/JS)",
+        prompt: "Jarak antara kota X dan kota Y di lapangan adalah 30 km. Jika digambar pada peta dengan jarak 5 cm, berapakah skala peta tersebut?",
+        options: [
+          "1 : 150.000",
+          "1 : 300.000",
+          "1 : 600.000",
+          "1 : 1.500.000"
+        ],
+        answer: 2,
+        explanation: "Skala = JP ÷ JS = 5 cm ÷ 3.000.000 cm = 1 : 600.000."
+      },
+      {
+        id: 18,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Jenis-Jenis Peta)",
+        prompt: "Berdasarkan isinya, peta yang menggambarkan kenampakan khusus suatu wilayah seperti peta geologi, peta curah hujan, atau peta kepadatan penduduk disebut...",
+        options: [
+          "Peta Umum (Topografi)",
+          "Peta Tematik (Khas)",
+          "Peta Kadaster",
+          "Peta Dunia"
+        ],
+        answer: 1,
+        explanation: "Peta tematik adalah peta khusus yang menyajikan tema tertentu di suatu wilayah."
+      },
+      {
+        id: 19,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Proyeksi Peta)",
+        prompt: "Pemindahan bentuk muka bumi yang melengkung (bola) ke bidang datar akan menimbulkan distorsi (perubahan). Proyeksi peta yang bidang proyeksinya berupa silinder sangat cocok digunakan untuk memetakan wilayah...",
+        options: [
+          "Kutub utara dan selatan",
+          "Lintang tengah",
+          "Daerah khatulistiwa (ekuator)",
+          "Seluruh belahan bumi tanpa cacat"
+        ],
+        answer: 2,
+        explanation: "Proyeksi silinder (seperti Mercator) sangat baik untuk memetakan daerah sekitar garis ekuator atau khatulistiwa."
+      },
+      {
+        id: 20,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Komponen Peta)",
+        prompt: "Garis pada peta yang menunjukkan koordinat lintang dan bujur untuk menentukan letak absolut suatu tempat disebut...",
+        options: [
+          "Garis Kontur",
+          "Garis Astronomis (Graticule)",
+          "Garis Batas Wilayah",
+          "Garis Skala"
+        ],
+        answer: 1,
+        explanation: "Garis astronomis terdiri atas garis lintang dan garis bujur yang membentuk grid koordinat peta."
+      },
+      {
+        id: 21,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Skala Peta)",
+        prompt: "Peta yang berskala 1 : 5.000 hingga 1 : 250.000 dikategorikan sebagai jenis peta...",
+        options: [
+          "Peta Kadaster",
+          "Peta Skala Kecil",
+          "Peta Skala Sedang",
+          "Peta Geografis"
+        ],
+        answer: 2,
+        explanation: "Berdasarkan skalanya: Skala sangat kecil (>1:1.000.000), Kecil (1:250k-1M), Sedang (1:5k-1:250k), Besar (1:5k), Kadaster (<1:5.000)."
+      },
+      {
+        id: 22,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Manfaat Peta)",
+        prompt: "Berikut ini yang BUKAN merupakan manfaat utama dari penggunaan peta dalam kehidupan sehari-hari adalah...",
+        options: [
+          "Mengetahui letak dan posisi suatu tempat di permukaan bumi",
+          "Membantu perencanaan tata ruang wilayah dan jalur transportasi",
+          "Menghitung jumlah pendapatan per kapita penduduk suatu negara",
+          "Mengetahui bentuk dan relief permukaan bumi suatu wilayah"
+        ],
+        answer: 2,
+        explanation: "Menghitung pendapatan per kapita merupakan ranah ilmu ekonomi, bukan fungsi utama peta geografi."
+      },
+      {
+        id: 23,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "6. Peta (Proyeksi Peta)",
+        prompt: "Jenis proyeksi peta yang bidang proyeksinya berupa kerucut (cone) sangat ideal digunakan untuk memetakan wilayah di daerah...",
+        options: [
+          "Kutub bumi",
+          "Lintang tengah (lintang sedang)",
+          "Daerah khatulistiwa",
+          "Selat dan laut dangkal"
+        ],
+        answer: 1,
+        explanation: "Proyeksi kerucut (konik) sangat cocok untuk memetakan wilayah lintang tengah seperti negara-negara di Eropa."
+      },
+      {
+        id: 24,
+        type: "Pilihan Ganda",
+        topic: "aspek_peta",
+        topicLabel: "5. 2 Aspek Studi Geografi",
+        prompt: "Urbanisasi penduduk desa ke kota besar dikaji dalam geografi melalui pendekatan yang berfokus pada...",
+        options: [
+          "Aspek Fisik semata",
+          "Aspek Sosial (Nonfisik)",
+          "Aspek Vulkanologi",
+          "Aspek Meteorologi"
+        ],
+        answer: 1,
+        explanation: "Urbanisasi melibatkan manusia, migrasi, dan dinamika penduduk, yang merupakan kajian dari aspek sosial/nonfisik."
+      },
+
+      // BAGIAN 3: Penginderaan Jauh, Citra & SIG (No. 25 - 40)
+      {
+        id: 25,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "7. Penginderaan Jauh (Pengertian)",
+        prompt: "Menurut David S. Simonett, penginderaan jauh adalah ilmu dan seni untuk memperoleh informasi tentang objek, daerah, atau gejala dengan menggunakan...",
+        options: [
+          "Wawancara langsung dengan penduduk setempat",
+          "Alat tanpa kontak langsung dengan objek yang dikaji",
+          "Pengukuran laboratorium kimia tanah",
+          "Survei kuesioner tertulis"
+        ],
+        answer: 1,
+        explanation: "Penginderaan jauh (remotely sensed) adalah pengukuran atau perolehan data objek tanpa kontak fisik langsung dengan objek tersebut."
+      },
+      {
+        id: 26,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "7. Penginderaan Jauh (Komponen)",
+        prompt: "Dalam sistem penginderaan jauh, sumber tenaga alami utama yang menyinari objek di permukaan bumi adalah...",
+        options: [
+          "Kilatan petir",
+          "Sinar matahari",
+          "Lampu sorot satelit",
+          "Radiasi inti bumi"
+        ],
+        answer: 1,
+        explanation: "Sumber tenaga alami dalam inderaja adalah matahari (sistem pasif), sedangkan tenaga buatan menggunakan lampu kilat (sistem aktif)."
+      },
+      {
+        id: 27,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "7. Penginderaan Jauh (Cara Kerja)",
+        prompt: "Interaksi antara tenaga dan objek pada citra penginderaan jauh menghasilkan pantulan atau pancaran gelombang elektromagnetik yang direkam oleh...",
+        options: [
+          "Atmosfer",
+          "Sensor pada satelit atau pesawat",
+          "Pengguna peta (user)",
+          "Komputer server"
+        ],
+        answer: 1,
+        explanation: "Sensor berfungsi merekam tenaga pantulan atau pancaran dari objek di permukaan bumi."
+      },
+      {
+        id: 28,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "8. Interpretasi Citra (Unsur)",
+        prompt: "Dalam interpretasi citra, tingkat kegelapan atau kecerahan suatu objek pada citra disebut unsur...",
+        options: [
+          "Bentuk",
+          "Ukuran",
+          "Rona dan Warna",
+          "Tekstur"
+        ],
+        answer: 2,
+        explanation: "Rona (tone) adalah tingkat kehitaman atau kecerahan objek pada citra hitam-putih, sedangkan warna pada citra berwarna."
+      },
+      {
+        id: 29,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "8. Interpretasi Citra (Unsur)",
+        prompt: "Objek lapangan sepak bola pada foto udara dikenali dengan mudah karena memiliki ciri geometris berupa bentuk persegi panjang dengan pola garis tengah lapangan. Unsur interpretasi citra yang digunakan adalah...",
+        options: [
+          "Rona",
+          "Bentuk",
+          "Tekstur",
+          "Situs"
+        ],
+        answer: 1,
+        explanation: "Bentuk (shape) adalah kerangka atau konfigurasi umum suatu objek pada citra."
+      },
+      {
+        id: 30,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "8. Interpretasi Citra (Unsur)",
+        prompt: "Frekuensi perubahan rona pada citra (misalnya kasar, halus, atau sedang) yang menunjukkan kenampakan seperti permukaan hutan lebat vs padang rumput disebut unsur...",
+        options: [
+          "Tekstur",
+          "Asosiasi",
+          "Situs",
+          "Bayangan"
+        ],
+        answer: 0,
+        explanation: "Tekstur adalah tingkat kekasaran atau kehalusan suatu objek yang tampak pada citra."
+      },
+      {
+        id: 31,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "8. Interpretasi Citra (Unsur)",
+        prompt: "Letak suatu objek terhadap objek lain di sekitarnya (contoh: stasiun kereta api biasanya berasosiasi dengan rel kereta) disebut unsur...",
+        options: [
+          "Pola",
+          "Asosiasi",
+          "Situs",
+          "Ukuran"
+        ],
+        answer: 1,
+        explanation: "Asosiasi adalah keterkaitan antara suatu objek dengan objek lain di sekitarnya."
+      },
+      {
+        id: 32,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "7. Penginderaan Jauh (Manfaat)",
+        prompt: "Manfaat penginderaan jauh di bidang meteorologi dan klimatologi adalah...",
+        options: [
+          "Memetakan daerah persebaran jenis batuan tambang",
+          "Mengamati sistem awan, arah angin, dan prakiraan cuaca harian",
+          "Memantau luas lahan pertanian dan tingkat kesuburan tanaman",
+          "Menghitung jumlah penduduk di suatu kawasan perkotaan"
+        ],
+        answer: 1,
+        explanation: "Satelit cuaca (seperti NOAA/Himawari) memantau awan, suhu permukaan, dan cuaca ekstrem."
+      },
+      {
+        id: 33,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "9. Sistem Informasi Geografis / SIG",
+        prompt: "Sistem Informasi Geografis (SIG) adalah sistem komputer yang dirancang untuk mengumpulkan, menyimpan, mengelola, menganalisis, dan menyajikan data yang berreferensi...",
+        options: [
+          "Geografis (spasial)",
+          "Statistik keuangan",
+          "Biologi molekuler",
+          "Sejarah purbakala"
+        ],
+        answer: 0,
+        explanation: "SIG berbasis pada data spasial atau keruangan yang terhubung dengan koordinat bumi."
+      },
+      {
+        id: 34,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "9. SIG (Komponen)",
+        prompt: "Komponen utama penyusun Sistem Informasi Geografis meliputi...",
+        options: [
+          "Perangkat keras (hardware), perangkat lunak (software), data, manusia (brainware), dan metode",
+          "Peta analog, kompas, pensil warna, dan penggaris",
+          "Satelit cuaca, sensor udara, dan pesawat tanpa awak",
+          "Kamera analog, roll film, dan lensa teleskop"
+        ],
+        answer: 0,
+        explanation: "SIG terbangun dari 5 komponen utama: Hardware, Software, Brainware, Data, dan Metode."
+      },
+      {
+        id: 35,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "9. SIG (Data dalam SIG)",
+        prompt: "Dalam SIG, data yang disajikan dalam bentuk titik, garis, dan poligon (area) disebut sebagai data...",
+        options: [
+          "Data Vektor",
+          "Data Raster",
+          "Data Tabular",
+          "Data Atribut"
+        ],
+        answer: 0,
+        explanation: "Data vektor merepresentasikan objek muka bumi menggunakan titik (point), garis (line), dan poligon (area)."
+      },
+      {
+        id: 36,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "9. SIG (Data dalam SIG)",
+        prompt: "Data dalam SIG yang disajikan dalam bentuk matriks atau grid sel (pixel) dengan nilai tertentu (seperti citra satelit atau foto udara) disebut...",
+        options: [
+          "Data Vektor",
+          "Data Raster",
+          "Data Koordinat",
+          "Data Vektor 3D"
+        ],
+        answer: 1,
+        explanation: "Data raster berbentuk grid sel atau piksel yang masing-masing memiliki nilai tertentu."
+      },
+      {
+        id: 37,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "9. SIG (Keunggulan)",
+        prompt: "Salah satu keunggulan utama Sistem Informasi Geografis (SIG) dibandingkan dengan peta manual konvensional adalah...",
+        options: [
+          "Biaya pembuatan kertas peta lebih murah",
+          "Kemampuan dalam memproses data spasial dan melakukan analisis overlay (tumpang susun) dengan cepat",
+          "Tidak memerlukan komputer maupun aliran listrik",
+          "Hanya bisa menampilkan satu informasi saja"
+        ],
+        answer: 1,
+        explanation: "SIG unggul dalam kecepatan pembaruan data, penyimpanan digital besar, serta analisis tumpang susun (overlay)."
+      },
+      {
+        id: 38,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "9. SIG (Manfaat)",
+        prompt: "Penerapan Sistem Informasi Geografis (SIG) di bidang perencanaan wilayah kota dapat digunakan untuk...",
+        options: [
+          "Menentukan lokasi pembangunan fasilitas umum baru yang ideal berdasarkan kepadatan penduduk dan jaringan jalan",
+          "Menghitung umur fosil batuan purba di museum",
+          "Meneliti komposisi kimia air laut terdalam",
+          "Mengetahui jumlah jenis ikan hias di sungai"
+        ],
+        answer: 0,
+        explanation: "SIG sangat diandalkan dalam analisis tata ruang kota, zonasi wilayah, dan penentuan lokasi fasilitas umum."
+      },
+      {
+        id: 39,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "7. Penginderaan Jauh (Manfaat)",
+        prompt: "Citra penginderaan jauh sangat membantu lembaga kebencanaan dalam...",
+        options: [
+          "Memantau luasan dampak kerusakan akibat gempa bumi, banjir, atau letusan gunung berapi secara cepat",
+          "Menentukan suku bunga bank saat terjadi krisis",
+          "Mencatat kehadiran relawan di posko bencana",
+          "Membuat naskah berita siaran televisi"
+        ],
+        answer: 0,
+        explanation: "Inderaja memfasilitasi pemetaan cepat wilayah terdampak bencana dan jalur evakuasi."
+      },
+      {
+        id: 40,
+        type: "Pilihan Ganda",
+        topic: "inderaja_sig",
+        topicLabel: "9. SIG (Keunggulan)",
+        prompt: "Penggunaan SIG dalam pengolahan data geografis memiliki sifat 'Manajemen Data Spasial', yang berarti...",
+        options: [
+          "Data dapat diorganisasi, diperbarui, dan dicari kembali dengan mudah dalam database komputer",
+          "Data peta digambar manual menggunakan tinta rapido di atas kertas kalkir",
+          "Peta tidak dapat diubah lagi setelah selesai dicetak",
+          "Data hanya dapat diakses oleh satu orang saja"
+        ],
+        answer: 0,
+        explanation: "SIG menggunakan database komputer sehingga pengelolaan, pembaruan, dan manipulasi data spasial menjadi sangat fleksibel dan efisien."
+      }
+    ];
+
+    const state = {
+      filter: "all",
+      currentIndex: 0,
+      answers: {}
+    };
+
+    const el = {
+      hudCorrect: document.getElementById("hudCorrect"),
+      hudWrong: document.getElementById("hudWrong"),
+      hudScore: document.getElementById("hudScore"),
+      progressText: document.getElementById("progressText"),
+      gradeLabel: document.getElementById("gradeLabel"),
+      progressBar: document.getElementById("progressBar"),
+      filterBar: document.getElementById("filterBar"),
+      questionCard: document.getElementById("questionCard"),
+      qNum: document.getElementById("qNum"),
+      qType: document.getElementById("qType"),
+      qTopic: document.getElementById("qTopic"),
+      qPrompt: document.getElementById("qPrompt"),
+      optionsList: document.getElementById("optionsList"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackDesc: document.getElementById("feedbackDesc"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      qGrid: document.getElementById("qGrid"),
+      resetBtn: document.getElementById("resetBtn"),
+      summaryToggleBtn: document.getElementById("summaryToggleBtn"),
+      summaryCard: document.getElementById("summaryCard"),
+      sumScore100: document.getElementById("sumScore100"),
+      sumRatio: document.getElementById("sumRatio"),
+      sumPredicate: document.getElementById("sumPredicate"),
+      topicBreakdown: document.getElementById("topicBreakdown")
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function getFilteredQuestions() {
+      if (state.filter === "all") return QUESTIONS;
+      return QUESTIONS.filter((q) => q.topic === state.filter);
+    }
+
+    function computeStats() {
+      const total = QUESTIONS.length;
+      let correct = 0;
+      let wrong = 0;
+
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+
+      const answered = correct + wrong;
+      const score100 = Number(((correct / total) * 100).toFixed(1));
+      const pctAnswered = Math.round((answered / total) * 100);
+
+      let predicate = "Perlu Latihan Lanjut";
+      if (answered === 0) predicate = "Belum Dijawab";
+      else if (score100 >= 85) predicate = "Sangat Baik";
+      else if (score100 >= 75) predicate = "Tercapai (KKTP)";
+      else if (score100 >= 60) predicate = "Cukup";
+
+      return { total, correct, wrong, answered, score100, pctAnswered, predicate };
+    }
+
+    function renderFilters() {
+      el.filterBar.innerHTML = "";
+      TOPICS.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (state.filter === t.id ? " active" : "");
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          state.filter = t.id;
+          state.currentIndex = 0;
+          render();
+        });
+        el.filterBar.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const globalIndex = QUESTIONS.findIndex((item) => item.id === q.id);
+
+      el.qNum.textContent = `Soal #${globalIndex + 1} (${state.currentIndex + 1}/${list.length})`;
+      el.qType.textContent = q.type;
+      el.qTopic.textContent = q.topicLabel;
+      el.qPrompt.textContent = q.prompt;
+
+      const chosen = state.answers[q.id];
+      const hasAnswered = chosen !== undefined;
+
+      el.optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = hasAnswered;
+
+        if (hasAnswered) {
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (idx === chosen && chosen !== q.answer) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        }
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = LETTERS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          render();
+        });
+
+        el.optionsList.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isRight = chosen === q.answer;
+        el.feedbackBox.className = "feedback-box show " + (isRight ? "is-correct" : "is-wrong");
+        el.feedbackTitle.textContent = isRight
+          ? "BENAR — Jawaban kamu tepat!"
+          : `SALAH — Kunci jawaban yang benar adalah ${LETTERS[q.answer]}.`;
+        el.feedbackDesc.textContent = q.explanation;
+      } else {
+        el.feedbackBox.className = "feedback-box";
+        el.feedbackTitle.textContent = "";
+        el.feedbackDesc.textContent = "";
+      }
+
+      el.prevBtn.disabled = state.currentIndex === 0;
+      el.nextBtn.disabled = state.currentIndex === list.length - 1;
+    }
+
+    function renderGrid() {
+      const list = getFilteredQuestions();
+      el.qGrid.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const globalIdx = QUESTIONS.findIndex((item) => item.id === q.id);
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        dot.textContent = globalIdx + 1;
+
+        if (idx === state.currentIndex) dot.classList.add("current");
+        if (state.answers[q.id] !== undefined) {
+          dot.classList.add(state.answers[q.id] === q.answer ? "ans-ok" : "ans-err");
+        }
+
+        dot.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderGrid();
+        });
+
+        el.qGrid.appendChild(dot);
+      });
+    }
+
+    function renderHudAndSummary() {
+      const stats = computeStats();
+      el.hudCorrect.textContent = `${stats.correct}/${stats.total}`;
+      el.hudWrong.textContent = `${stats.wrong}`;
+      el.hudScore.textContent = `${stats.score100} / 100`;
+
+      el.progressText.textContent = `Dijawab: ${stats.answered} dari ${stats.total} soal (${stats.pctAnswered}%)`;
+      el.gradeLabel.textContent = `Perbandingan Nilai: ${stats.score100} / 100`;
+      el.progressBar.style.width = `${stats.pctAnswered}%`;
+
+      el.sumScore100.textContent = `${stats.score100} / 100`;
+      el.sumRatio.textContent = `${stats.correct} Benar • ${stats.wrong} Salah`;
+      el.sumPredicate.textContent = stats.predicate;
+
+      el.topicBreakdown.innerHTML = "";
+      TOPICS.filter((t) => t.id !== "all").forEach((t) => {
+        const items = QUESTIONS.filter((q) => q.topic === t.id);
+        const rightCount = items.filter((q) => state.answers[q.id] === q.answer).length;
+        const doneCount = items.filter((q) => state.answers[q.id] !== undefined).length;
+        const topicScore = ((rightCount / items.length) * 100).toFixed(0);
+
+        const row = document.createElement("div");
+        row.className = "topic-row";
+        row.innerHTML = `
+          <span>${t.label}</span>
+          <span class="mono"><strong>${rightCount}/${items.length}</strong> (${doneCount} dijawab • ${topicScore}/100)</span>
+        `;
+        el.topicBreakdown.appendChild(row);
+      });
+    }
+
+    function render() {
+      renderFilters();
+      renderQuestion();
+      renderGrid();
+      renderHudAndSummary();
+    }
+
+    el.prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.nextBtn.addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.summaryToggleBtn.addEventListener("click", () => {
+      el.summaryCard.classList.toggle("show");
+      if (el.summaryCard.classList.contains("show")) {
+        el.summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    el.resetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
